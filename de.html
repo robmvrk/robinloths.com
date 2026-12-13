@@ -139,6 +139,25 @@ a:hover .more-link::after{transform:translateX(4px)}
 .strip figure{flex:0 0 70%;scroll-snap-align:start}
 .strip img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:2px;background:var(--mint)}
 .strip figcaption{margin-top:10px;font-size:12px;letter-spacing:.04em;color:var(--muted);line-height:1.5}
+/* press shelf (dark band) */
+.sec.press{background:#0E1B28;color:#E9EEF2;border-top:none;padding:56px 0 48px}
+.press .sec-h{color:#fff;margin-bottom:6px}
+.press-head{margin-bottom:28px}
+.outlets{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#8FA3B3}
+.shelf{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;margin:0 -22px;padding:4px 22px 18px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shelf::-webkit-scrollbar{display:none}
+.pc{flex:0 0 72%;scroll-snap-align:start;text-decoration:none;color:inherit;display:flex;flex-direction:column}
+.pc-img{position:relative;border-radius:14px;overflow:hidden;background:#1a2a3a;aspect-ratio:3/4;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pc-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+a.pc:hover .pc-img img{transform:scale(1.04)}
+.pc-play{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.pc-play::after{content:'';position:absolute;left:16px;top:12px;border-left:12px solid #0E1B28;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.pc-k{margin-top:16px;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#7FB8B0}
+.pc-t{margin-top:6px;font-family:var(--serif);font-size:21px;line-height:1.22;color:#fff}
+.pc-n{margin-top:6px;font-size:13px;font-weight:300;color:#A9B6C1}
+.pc-l{margin-top:10px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:#C9B48F}
+.pc-l::after{content:' \2192'}
+.sec.press + .sec{border-top:none}
 /* timeline */
 .tl{list-style:none;border-left:1px solid var(--line);margin-left:4px}
 .tl li{position:relative;padding:0 0 34px 24px}
@@ -188,6 +207,9 @@ footer a:hover{color:var(--navy)}
   .duo{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:start;gap:40px}
   .feat{grid-template-columns:auto 1fr}
   .cols{grid-template-columns:1fr 1fr;gap:56px}
+  .sec.press{padding:88px 0 80px}
+  .shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;overflow:visible;margin:0;padding:0}
+  .pc{flex:none}
   .strip{padding-top:20px}
   .sec.press{padding-bottom:44px}
   .strip-row{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 20px;overflow:visible;margin:0;padding:0}
@@ -225,46 +247,34 @@ footer a:hover{color:var(--navy)}
 </div></section>
 
 <section class="sec press" id="press"><div class="wrap">
-  <h2 class="sec-h">Presse</h2>
-
-  <a class="feat" href="https://www.forbes.com.py/especiales/park-lofts-marca-nuevo-hito-real-estate-local-ambicioso-proyecto-us-10-millones-n75403" target="_blank" rel="noopener noreferrer">
-    <div class="feat-img"><img src="images/robin-forbes-feature.jpg?v=2" width="596" height="1320" alt="Robin Loths in Forbes Paraguay" loading="lazy"></div>
-    <div class="feat-txt">
-      <p class="kicker">Forbes Paraguay</p>
-      <p class="feat-title">Park Lofts setzt einen neuen Meilenstein im lokalen Immobilienmarkt</p>
-      <p class="note">&Uuml;ber die Entwicklung des Park Lofts Tower in Asunci&oacute;n.</p>
-      <span class="more-link">Artikel lesen</span>
-    </div>
-  </a>
-
-  <div class="duo">
-    <a class="tile cover" href="https://issuu.com/editorialdenegocios.com/docs/5dx20feb2024" target="_blank" rel="noopener noreferrer">
-      <div class="ph"><img src="images/robin-magazine.jpg?v=4fc56f6" alt="Robin Loths auf der Titelseite von 5DÍAS Real Estate, Februar 2024" width="900" height="1232" loading="lazy"></div>
-      <div class="tx">
-        <p class="kicker">5D&Iacute;AS Real Estate &middot; Titelseite, Februar 2024</p>
-        <p class="tile-title">&bdquo;Paraguay st&auml;rkt seine Position auf der internationalen B&uuml;hne&ldquo;</p>
-        <p class="note">Titelinterview &uuml;ber europ&auml;isches Interesse am paraguayischen Markt.</p>
-        <span class="more-link">Ausgabe ansehen</span>
-      </div>
+  <div class="press-head">
+    <h2 class="sec-h">Presse</h2>
+    <p class="outlets">Forbes Paraguay &middot; 5D&Iacute;AS &middot; 5D&Iacute;AS TV</p>
+  </div>
+  <div class="shelf">
+    <a class="pc" href="https://www.forbes.com.py/especiales/park-lofts-marca-nuevo-hito-real-estate-local-ambicioso-proyecto-us-10-millones-n75403" target="_blank" rel="noopener noreferrer">
+      <div class="pc-img"><img src="images/press-forbes-420.jpg" srcset="images/press-forbes-420.jpg 420w, images/press-forbes-720.jpg 720w" sizes="(min-width:700px) 260px, 72vw" width="420" height="560" alt="Robin Loths in Forbes Paraguay" loading="lazy"></div>
+      <p class="pc-k">Forbes Paraguay</p>
+      <p class="pc-t">Park Lofts setzt einen neuen Meilenstein im lokalen Immobilienmarkt</p>
+      <span class="pc-l">Artikel lesen</span>
     </a>
-    <div class="stack">
-    <a class="tile tv" href="https://www.youtube.com/watch?v=1Su8umVaq3M" target="_blank" rel="noopener noreferrer">
-      <div class="ph"><img src="images/robin-tv.jpg?v=4fc56f6" alt="Robin Loths im Gespräch bei 5DÍAS TV" width="1200" height="680" loading="lazy"></div>
-      <div class="tx">
-        <p class="kicker">5D&Iacute;AS TV &middot; Februar 2024</p>
-        <p class="tile-title">Investitionen: Von Europa nach Paraguay</p>
-        <p class="note">Fernsehgespr&auml;ch &uuml;ber Investitionen aus Europa in Paraguay.</p>
-        <span class="more-link">Interview ansehen</span>
-      </div>
+    <a class="pc" href="https://issuu.com/editorialdenegocios.com/docs/5dx20feb2024" target="_blank" rel="noopener noreferrer">
+      <div class="pc-img"><img src="images/press-cover-420.jpg" srcset="images/press-cover-420.jpg 420w, images/press-cover-720.jpg 720w" sizes="(min-width:700px) 260px, 72vw" width="420" height="560" alt="Robin Loths auf der Titelseite von 5DÍAS Real Estate, Februar 2024" loading="lazy"></div>
+      <p class="pc-k">5D&Iacute;AS Real Estate &middot; Titelseite, Februar 2024</p>
+      <p class="pc-t">&bdquo;Paraguay st&auml;rkt seine Position auf der internationalen B&uuml;hne&ldquo;</p>
+      <span class="pc-l">Ausgabe ansehen</span>
     </a>
-    <div class="tile pp">
-      <div class="ph"><img src="images/robin-powerplayer.jpg?v=1" alt="Robin Loths beim CFO Forum von 5DÍAS Power Players" width="648" height="800" loading="lazy"></div>
-      <div class="tx">
-        <p class="kicker">5D&Iacute;AS Power Players</p>
-        <p class="tile-title">CFO Forum</p>
-        <p class="note">Teilnahme am Forum der 100 wichtigsten Finanzchefs Paraguays.</p>
-      </div>
-    </div>
+    <a class="pc" href="https://www.youtube.com/watch?v=1Su8umVaq3M" target="_blank" rel="noopener noreferrer">
+      <div class="pc-img"><img src="images/press-tv-420.jpg" srcset="images/press-tv-420.jpg 420w, images/press-tv-720.jpg 720w" sizes="(min-width:700px) 260px, 72vw" width="420" height="560" alt="Robin Loths im Gespräch bei 5DÍAS TV" loading="lazy"><span class="pc-play" aria-hidden="true"></span></div>
+      <p class="pc-k">5D&Iacute;AS TV &middot; Februar 2024</p>
+      <p class="pc-t">Investitionen: Von Europa nach Paraguay</p>
+      <span class="pc-l">Interview ansehen</span>
+    </a>
+    <div class="pc">
+      <div class="pc-img"><img src="images/press-pp-420.jpg" srcset="images/press-pp-420.jpg 420w, images/press-pp-720.jpg 720w" sizes="(min-width:700px) 260px, 72vw" width="420" height="560" alt="Robin Loths beim CFO Forum von 5DÍAS Power Players" loading="lazy"></div>
+      <p class="pc-k">5D&Iacute;AS Power Players</p>
+      <p class="pc-t">CFO Forum</p>
+      <p class="pc-n">Teilnahme am Forum der 100 wichtigsten Finanzchefs Paraguays.</p>
     </div>
   </div>
 </div></section>
