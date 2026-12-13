@@ -127,6 +127,10 @@ a:hover .more-link::after{transform:translateX(4px)}
 .coverage .ttl{font-family:var(--serif);font-size:18px;color:var(--ink);line-height:1.35}
 .coverage a:hover .ttl{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
 
+.ed{display:grid;grid-template-columns:110px 1fr;gap:22px;align-items:center;border:1px solid var(--line);background:var(--paper);padding:20px;text-decoration:none;color:inherit}
+.ed img{width:110px;box-shadow:0 8px 20px rgba(24,35,46,.15)}
+.ed .tile-title{margin:0 0 6px}
+.bookcard{max-width:720px}
 /* photo strip */
 .strip{padding-top:8px;border-top:none;background:var(--paper)}
 .strip-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:22px;-webkit-overflow-scrolling:touch;margin:0 -22px;padding:0 22px 6px;scrollbar-width:none}
@@ -262,6 +266,14 @@ footer a:hover{color:var(--navy)}
     </div>
     </div>
   </div>
+</div></section>
+
+<section class="sec" id="book"><div class="wrap">
+  <h2 class="sec-h">Book</h2>
+  <a class="ed bookcard" href="/buch/">
+    <img src="/images/books/med-de-400.jpg" width="400" height="600" alt="Medizinstudium in Paraguay" loading="lazy">
+    <div><p class="tile-title">Medizinstudium in Paraguay</p><p class="note">A practical guide to studying medicine abroad: admission, residence, costs and the first year. Available in German and Portuguese.</p><span class="more-link" style="margin-top:12px">About the book</span></div>
+  </a>
 </div></section>
 
 <section class="sec strip" aria-label="Photos"><div class="wrap">
